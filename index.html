@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ điều hành Chúc Mừng Sinh Nhật v9.8</title>
+    <link rel="stylesheet" href="https://unpkg.com/7.css">
+    <link rel="stylesheet" href="https://unpkg.com/98.css">
+    <style>
+        body {
+            background-color: #008080; /* Màu xanh Teal huyền thoại của Win98 */
+            margin: 0;
+            padding: 0;
+            font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+            overflow: hidden; /* Chặn cuộn trang để giống màn hình desktop */
+            height: 100vh;
+        }
+
+        /* Biểu tượng trên Desktop */
+        .desktop-icons {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100px;
+        }
+
+        .icon {
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            text-shadow: 1px 1px #000;
+        }
+
+        .icon img {
+            width: 32px;
+            height: 32px;
+            display: block;
+            margin: 0 auto 5px;
+        }
+
+        /* Cửa sổ chính */
+        #main-window {
+            position: absolute;
+            top: 20%;
+            left: 30%;
+            width: 400px;
+            z-index: 10;
+        }
+
+        /* Thanh Taskbar */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            padding: 2px;
+            z-index: 100;
+        }
+
+        .start-button {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            padding: 2px 5px;
+            height: 22px;
+        }
+
+        /* Style cho các popup spam */
+        .popup-spam {
+            position: absolute;
+            width: 200px;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="desktop-icons">
+        <div class="icon" onclick="alert('Đang mở ổ đĩa tâm hồn...')">
+            <img src="https://win98icons.alexmeub.com/icons/png/computer_explorer-4.png" alt="PC">
+            <span>My Computer</span>
+        </div>
+        <div class="icon" onclick="showWindow()">
+            <img src="https://win98icons.alexmeub.com/icons/png/envelope_closed-0.png" alt="Mail">
+            <span>Thư bí mật</span>
+        </div>
+    </div>
+
+    <div id="main-window" class="window">
+        <div class="title-bar">
+            <div class="title-bar-text">Birthday_Message.exe</div>
+            <div class="title-bar-controls">
+                <button aria-label="Minimize"></button>
+                <button aria-label="Maximize"></button>
+                <button aria-label="Close" onclick="hideWindow()"></button>
+            </div>
+        </div>
+        <div class="window-body">
+            <p style="text-align: center;">
+                <img src="https://win98icons.alexmeub.com/icons/png/world-3.png" style="width: 50px;"><br>
+                <b>CẢNH BÁO: HÔM NAY LÀ SINH NHẬT BẠN!</b>
+            </p>
+            <p>Hệ thống phát hiện bạn vừa già thêm 1 tuổi. Bạn có muốn nhận quà không?</p>
+            <section class="field-row" style="justify-content: center">
+                <button onclick="startSpam()">CÓ, NHẬN NGAY!</button>
+                <button onclick="startSpam()">TẤT NHIÊN LÀ CÓ!</button>
+            </section>
+        </div>
+    </div>
+
+    <div class="taskbar">
+        <button class="start-button">
+            <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" style="width: 16px; margin-right: 5px;">
+            Start
+        </button>
+        <div style="margin-left: 10px; border-left: 1px solid #808080; padding-left: 10px;">
+            Birthday Project '26
+        </div>
+    </div>
+
+    <script>
+        function hideWindow() {
+            document.getElementById('main-window').style.display = 'none';
+        }
+
+        function showWindow() {
+            document.getElementById('main-window').style.display = 'block';
+        }
+
+        // Hàm tạo các popup chúc mừng ngẫu nhiên
+        function startSpam() {
+            const messages = [
+                "Chúc mừng sinh nhật!",
+                "Mãi đỉnh nhé!",
+                "Ăn mau chóng lớn!",
+                "Của ít lòng nhiều!",
+                "Luôn vui vẻ nha!",
+                "Tuổi mới rực rỡ!",
+                "Loading Love... 99%",
+                "Happy Birthday 2026!"
+            ];
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const msg = messages[Math.floor(Math.random() * messages.length)];
+                    createPopup(msg);
+                }, i * 200);
+            }
+        }
+
+        function createPopup(text) {
+            const popup = document.createElement('div');
+            popup.className = 'window popup-spam';
+            
+            // Vị trí ngẫu nhiên
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 150);
+            
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+            
+            popup.innerHTML = `
+                <div class="title-bar">
+                    <div class="title-bar-text">Thông báo quan trọng</div>
+                </div>
+                <div class="window-body">
+                    <p>${text}</p>
+                    <button style="float: right" onclick="this.parentElement.parentElement.remove()">OK</button>
+                </div>
+            `;
+            document.body.appendChild(popup);
+        }
+    </script>
+</body>
+</html>
